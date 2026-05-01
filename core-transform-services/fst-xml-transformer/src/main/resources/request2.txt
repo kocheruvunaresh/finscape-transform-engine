@@ -1,0 +1,13 @@
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header/>
+   <S:Body>
+      <GetDueAmountandDate xmlns="http://services.multichoice.co.za/SelfCare" xmlns:ns2="http://datacontracts.dmg.multichoice.com/CustomerCare" xmlns:ns3="http://datacontracts.multichoice.co.za/SelfCare" xmlns:ns4="http://schemas.datacontract.org/2004/07/MultiChoice.SelfCare.Service.DataContracts" xmlns:ns5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:ns6="http://datacontracts.multichoice.co.za/SelfCare" xmlns:ns7="http://multichoice.translationlayer/DataContracts" xmlns:ns8="http://faultcontracts.multichoice.co.za/SelfCare" xmlns:ns9="http://schemas.microsoft.com/2003/10/Serialization/">
+         <dataSource>Zambia</dataSource>
+         <customerNumber>253458457</customerNumber>
+         <SCNumber>1021894634</SCNumber>
+         <BusinessUnit>Dstv</BusinessUnit>
+         <VendorCode>ZanacoDStv</VendorCode>
+         <language>English</language>
+      </GetDueAmountandDate>
+   </S:Body>
+</S:Envelope>

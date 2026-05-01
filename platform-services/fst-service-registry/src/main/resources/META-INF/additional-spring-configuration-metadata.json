@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "error.whitelabel.enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'error.whitelabel.enabled'"
+  },
+  {
+    "name": "zuul.server.port",
+    "type": "java.lang.String",
+    "description": "A description for 'zuul.server.port'"
+  }
+]}

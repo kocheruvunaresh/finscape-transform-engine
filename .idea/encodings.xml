@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/Json2Xml/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/commonlib/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/configurator/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-lib/fst-common-lib/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-lib/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-lib/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/fst-db-adapter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/fst-iso-transformer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/fst-json-transformer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/fst-xml-transformer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-transform-services/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/database-adapter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/eureka-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fst-api-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/iso-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/json2json/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-services/fst-api-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-services/fst-config-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-services/fst-service-registry/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-services/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-services/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/zuul-proxy/src/main/java" charset="UTF-8" />
+  </component>
+</project>

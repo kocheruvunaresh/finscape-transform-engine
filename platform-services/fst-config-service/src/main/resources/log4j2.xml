@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="info">
+    <Appenders>
+    	<Console name="LogToConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+       <RollingRandomAccessFile  name="LogToFile" fileName="./logs/configurator_logger.log"
+        filePattern="./logs/configurator_logger-%d{dd_MMM_yyyy}-%i.log.gz" ignoreExceptions="false">
+            <PatternLayout>
+                <Pattern>%d %p %c{1.} [%t] %m%n</Pattern>
+            </PatternLayout>
+		    <DefaultRolloverStrategy>
+		        <Delete basePath="./logs/" maxDepth="10">
+		          <IfFileName glob="*/configurator_logger-*.log.gz" />
+		        </Delete>
+		    </DefaultRolloverStrategy>
+		     <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+    	</RollingRandomAccessFile>
+    </Appenders>
+   <Loggers>
+   		<Logger name="com.netflix" level="error" additivity="false">
+        	<AppenderRef ref="LogToFile"/>
+        	<AppenderRef ref="LogToConsole"/>
+        </Logger>
+        <Logger name="org.apache" level="error" additivity="false">
+        	<AppenderRef ref="LogToFile"/>
+        	<AppenderRef ref="LogToConsole"/>
+        </Logger>
+         <Logger name="org.hibernate" level="error" additivity="false">
+         	<AppenderRef ref="LogToFile"/>
+        	<AppenderRef ref="LogToConsole"/>
+        </Logger>
+        <Logger name="com.zaxxer" level="error" additivity="false">
+        	<AppenderRef ref="LogToFile"/>
+        	<AppenderRef ref="LogToConsole"/>
+        </Logger>
+        <Logger name="org.springframework" level="error" additivity="false">
+        	<AppenderRef ref="LogToFile"/>
+        	<AppenderRef ref="LogToConsole"/>
+        </Logger>
+        <Logger name="com.finscape.configurator" level="info" additivity="false">
+            <AppenderRef ref="LogToFile"/>
+	    <AppenderRef ref="LogToConsole"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="LogToFile"/>
+	    <AppenderRef ref="LogToConsole"/>
+        </Root>
+    </Loggers>
+</Configuration>

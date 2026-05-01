@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: fst-service-registry
+
+server:
+  port: 8094
+
+error:
+  whitelabel:
+    enabled: false
+
+eureka:
+  renewalPercentThreshold: 0.3
+  instance:
+    hostname: localhost
+  client:
+    registerWithEureka: false
+    fetchRegistry: false
+    serviceUrl:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+logging:
+  file:
+    name: logs/fst-service-registry.log
+  level:
+    com:
+      finscape: INFO
+    org:
+      springframework:
+        web: ERROR
+    root: WARN

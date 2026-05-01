@@ -1,0 +1,92 @@
+server:
+  error:
+    whitelabel:
+      enabled: false
+  port: 8097
+  servlet:
+    context-path: /jsontojson
+
+user:
+  instance:
+    hostname: ${SERVICE_HOSTNAME:localhost}
+
+spring:
+  cache:
+    type: redis
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  redisson:
+    config: |
+      singleServerConfig:
+        address: "redis://${REDIS_HOST:localhost}:${REDIS_PORT:6379}"
+        password: ${REDIS_PASSWORD:}
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+      connectionTimeout: 40000
+      minimumIdle: 2
+      maximumPoolSize: 5
+    url: ${DB_URL:jdbc:postgresql://database-1.c56wam4ewn1v.ap-south-1.rds.amazonaws.com:5432/postgres?currentSchema=fstransfomengine}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin1234}
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+  main:
+    allow-bean-definition-overriding: true
+    banner-mode: off
+  application:
+    name: fst-json-transformer
+  output:
+    ansi:
+      enabled: always
+
+springdoc:
+  version: 2.6.0
+  cache:
+    disabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+templateFilePath: ${TEMPLATE_BASE_PATH:applicationJars}
+dbAdapterBaseUrl: http://${user.instance.hostname}:8095/dbadapter/execute
+json2xmlBaseUrl: http://${user.instance.hostname}:8096/jsontoxml/execute
+json2jsonBaseUrl: http://${user.instance.hostname}:8097/jsontojson/execute
+orchestraBaseUrl: http://${user.instance.hostname}:8097/jsontojson/api
+
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://${EUREKA_HOST:localhost}:8094/eureka/
+  instance:
+    preferIpAddress: true
+    leaseRenewalIntervalInSeconds: 1
+    leaseExpirationDurationInSeconds: 2
+
+logging:
+  level:
+    com:
+      finscape: INFO
+    org:
+      springframework: INFO
+    root: ERROR
+  pattern:
+    console: '%-5level %logger{36} - %msg%n'

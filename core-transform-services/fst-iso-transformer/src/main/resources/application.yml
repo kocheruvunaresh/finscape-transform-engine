@@ -1,0 +1,39 @@
+server:
+  port: 8098
+
+spring:
+  application:
+    name: fst-iso-transformer
+  main:
+    banner-mode: off
+
+iso8583:
+  listener:
+    port: 9999
+
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://localhost:8094/eureka/
+  instance:
+    preferIpAddress: true
+    leaseRenewalIntervalInSeconds: 1
+    leaseExpirationDurationInSeconds: 2
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  file:
+    name: logs/fst-iso-transformer.log
+  level:
+    com:
+      finscape: INFO
+    org:
+      springframework: INFO
+    root: WARN

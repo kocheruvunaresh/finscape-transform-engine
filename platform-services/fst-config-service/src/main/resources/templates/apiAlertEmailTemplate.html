@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</HEAD>
+<BODY>
+	<P>
+		<FONT SIZE=2 FACE="Arial">Dear Team, </FONT>
+	</P>
+	
+	<P>
+		<FONT SIZE=2 FACE="Arial">Below APIs are unable to access from API Manager. </FONT>
+	</P>
+
+	<table cellpadding="0" cellspacing="0" width="90%" style="border: 1px;">
+		<tr>
+			<th style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 96px;" >Service Name</th>
+			<th style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 26px;" >Version</th>
+			<th style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 76px;" >Operation Name</th>
+			<th style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 126px;" >URL </th>
+		</tr>
+		#foreach ($apiAlertDTO in $apiDetailsList)
+			<tr>
+				<td style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 96px;">${apiAlertDTO.serviceName}</td>
+				<td style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 26px;">${apiAlertDTO.version}</td>
+				<td style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 76px;">${apiAlertDTO.operationName}</td>
+				<td style="border-left: thin solid; border-right: thin solid; border-top: thin solid; border-bottom: thin solid;width: 126px;">${apiAlertDTO.url}</td>
+			</tr>
+		#end
+	</table>
+
+	<P>
+		<FONT SIZE=2 FACE="Arial">Regards,</FONT> <BR>
+		<FONT SIZE=2 FACE="Arial">API Manager Team </FONT>
+	</P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,210 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: fst-api-gateway
+  cloud:
+    gateway:
+      # Discovery-based load balancing via Eureka (replaces Ribbon)
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      # ─── Route Definitions (migrated from Zuul routes) ───────────────────────
+      routes:
+
+        # Auth Manager
+        - id: authmanager-route
+          uri: lb://authmanager
+          predicates:
+            - Path=/authmanager/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: authmanagerCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # OAuth token endpoint
+        - id: oauth-route
+          uri: lb://authmanager
+          predicates:
+            - Path=/oauth/**
+
+        # User management
+        - id: user-route
+          uri: lb://authmanager
+          predicates:
+            - Path=/user/**
+
+        # Subscription management
+        - id: subscription-route
+          uri: lb://authmanager
+          predicates:
+            - Path=/subscription/**
+
+        # Execute via authmanager
+        - id: execute-auth-route
+          uri: lb://authmanager
+          predicates:
+            - Path=/execute/**
+
+        # Configurator (fst-config-service)
+        - id: configurator-route
+          uri: http://localhost:8090/configurator
+          predicates:
+            - Path=/configurator/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: configuratorCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # Runtime/API Manager
+        - id: runtime-route
+          uri: lb://runtime
+          predicates:
+            - Path=/apimanager/**
+
+        # ISO Transformer (fst-iso-transformer)
+        - id: iso-route
+          uri: lb://fst-iso-transformer
+          predicates:
+            - Path=/iso/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: isoCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # Database Adapter (fst-db-adapter)
+        - id: dbadapter-route
+          uri: lb://fst-db-adapter
+          predicates:
+            - Path=/dbadapter/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: dbadapterCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # XML Transformer (fst-xml-transformer)
+        - id: jsontoxml-route
+          uri: lb://fst-xml-transformer
+          predicates:
+            - Path=/jsontoxml/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: xmlTransformerCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # JSON Transformer (fst-json-transformer)
+        - id: jsontojson-route
+          uri: lb://fst-json-transformer
+          predicates:
+            - Path=/jsontojson/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: jsonTransformerCircuitBreaker
+                fallbackUri: forward:/fallback/service-unavailable
+
+        # Transfer Service (fst-transfer-service)
+        - id: dsstransfer-route
+          uri: lb://fst-transfer-service
+          predicates:
+            - Path=/dsstransfer/**
+
+        - id: ftpadapter-route
+          uri: lb://fst-transfer-service
+          predicates:
+            - Path=/ftpadapter/**
+
+      # Global CORS configuration
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+
+# ─── Authentication / Gateway Config ─────────────────────────────────────────
+gateway:
+  admin-url: http://localhost:8092/authmanager
+  whitelist:
+    enabled: false
+    ips: []
+
+# ─── Service Discovery ────────────────────────────────────────────────────────
+eureka:
+  client:
+    preferIpAddress: true
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://localhost:8094/eureka/
+  instance:
+    preferIpAddress: true
+    leaseRenewalIntervalInSeconds: 1
+    leaseExpirationDurationInSeconds: 2
+
+# ─── Resilience4J Circuit Breaker (replaces Hystrix) ─────────────────────────
+resilience4j:
+  circuitbreaker:
+    instances:
+      authmanagerCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+      dbadapterCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+      xmlTransformerCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+      jsonTransformerCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+
+# ─── Logging ─────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com:
+      finscape: INFO
+    org:
+      springframework:
+        cloud:
+          gateway: INFO
+    root: WARN
+  file:
+    name: logs/fst-api-gateway.log
+
+# ─── Actuator ────────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true
+  health:
+    circuitbreakers:
+      enabled: true

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="fst-config-service" />
+        <module name="fst-db-adapter" />
+        <module name="fst-iso-transformer" />
+        <module name="fst-api-gateway" />
+        <module name="fst-service-registry" />
+        <module name="fst-common-lib" />
+        <module name="fst-json-transformer" />
+        <module name="fst-xml-transformer" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="fst-discovery-service" target="21" />
+      <module name="zuul-proxy" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="fst-api-gateway" options="-parameters" />
+      <module name="fst-common-lib" options="-parameters" />
+      <module name="fst-config-service" options="-parameters" />
+      <module name="fst-db-adapter" options="-parameters" />
+      <module name="fst-discovery-service" options="-parameters" />
+      <module name="fst-iso-transformer" options="-parameters" />
+      <module name="fst-json-transformer" options="-parameters" />
+      <module name="fst-service-registry" options="-parameters" />
+      <module name="fst-xml-transformer" options="-parameters" />
+      <module name="zuul-proxy" options="-parameters" />
+    </option>
+  </component>
+</project>

@@ -1,0 +1,134 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /configurator
+
+user:
+  oauthUrl: http://${user.instance.hostname}:${server.port}
+  basepath: ${server.servlet.context-path}
+  instance:
+    hostname: ${SERVICE_HOSTNAME:localhost}
+  oauth:
+    clientId: ${OAUTH_CLIENT_ID}
+    clientSecret: ${OAUTH_CLIENT_SECRET}
+    redirectUris: http://${user.instance.hostname}:${server.port}/configurator/oauth2/code/
+    scheme: http
+
+apiGatewayUrl: http://${user.instance.hostname}:8093/apigateway/swagger-ui.html?urls.primaryName=
+apiTokenUrl: http://${user.instance.hostname}:8093/apigateway/authmanager/oauth/token
+
+spring:
+  data:
+    redis:
+      repositories:
+        enabled: true
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  cache:
+    type: redis
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+      connectionTimeout: 40000
+      minimumIdle: 2
+      maximumPoolSize: 5
+    url: ${DB_URL:jdbc:postgresql://database-1.c56wam4ewn1v.ap-south-1.rds.amazonaws.com:5432/postgres?currentSchema=fstransfomengine}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin1234}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+  application:
+    name: fst-config-service
+  mail:
+    host: smtp.office365.com
+    protocol: smtp
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    test-connection: false
+
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://${EUREKA_HOST:localhost}:8094/eureka/
+  instance:
+    preferIpAddress: true
+    leaseRenewalIntervalInSeconds: 1
+    leaseExpirationDurationInSeconds: 2
+
+applicationJarFileLocation: ${TEMPLATE_BASE_PATH:applicationJars}
+
+configtemplatemapping:
+  dir: src/main/resources/templates
+  url: ${user.instance.hostname}:8093/apigateway
+  template: swagger-sandbox.ftl
+  jsonSwaggerTemplate: swagger-jsontojson-testapis.ftl
+  isoSwaggerTemplate: swagger-jsontoiso-testapis.ftl
+  orchestrationSwaggerTemplate: swagger-orchestration-testapis.ftl
+  xmlSwaggerTemplate: swagger-jsontoxml-testapis.ftl
+  dbSwaggerTemplate: swagger-jsontodb-testapis.ftl
+  jsonURL: http://${user.instance.hostname}:8097/jsontojson
+  xmlURL: http://${user.instance.hostname}:8096/jsontoxml
+  dbURL: http://${user.instance.hostname}:8095/dbadapter
+  oAuthGatewayURL: http://${user.instance.hostname}:8093/apigateway
+  headers:
+    json2soap: '{
+      "source": "FINSCAPE",
+      "serviceName": "SERVICE_NAME",
+      "operationName": "OPERATION_NAME",
+      "version": "VERSION_NUMBER"
+    }'
+    xmladapter: '{
+      "serviceName": "SERVICE_NAME",
+      "operationName": "OPERATION_NAME",
+      "version": "VERSION_NUMBER"
+    }'
+    isoadapter: '{
+      "serviceName": "SERVICE_NAME",
+      "operationName": "OPERATION_NAME",
+      "version": "VERSION_NUMBER"
+    }'
+    jsonadapter: '{
+      "serviceName": "SERVICE_NAME",
+      "operationName": "OPERATION_NAME",
+      "version": "VERSION_NUMBER"
+    }'
+    dbadapter: '{
+      "serviceName": "SERVICE_NAME",
+      "operationName": "OPERATION_NAME",
+      "version": "VERSION_NUMBER"
+    }'
+
+apiNotification:
+  apiAlert: '0 0/30 7 * * ?'
+  apiAlertRequired: false
+  apiAlertTemplate: templates/apiAlertEmailTemplate.html
+  resetPasswordTemplate: templates/RESETPWD-template.html
+  createUserTemplate: templates/USERCREATE-template.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+encDatabase: ${ENC_DATABASE:false}
+
+biller:
+  schedulerUrl: http://${user.instance.hostname}:8099/api-scheduler/refresh/scheduledjobs
